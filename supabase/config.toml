@@ -1,0 +1,24 @@
+# Used by the Supabase CLI (`supabase functions deploy`, `supabase db push`).
+# Replace project_id with anything; the real project is chosen by `supabase link --project-ref <ref>`.
+project_id = "campusbite"
+
+# Razorpay calls this endpoint without a Supabase login, so gateway JWT checking must be OFF.
+# The function authenticates every request itself by verifying Razorpay's HMAC signature.
+[functions.razorpay-webhook]
+verify_jwt = false
+
+# Every other function requires a logged-in user's JWT (checked again inside each function).
+[functions.create-order]
+verify_jwt = true
+[functions.verify-payment]
+verify_jwt = true
+[functions.resume-payment]
+verify_jwt = true
+[functions.get-pickup-token]
+verify_jwt = true
+[functions.verify-pickup]
+verify_jwt = true
+[functions.process-refund]
+verify_jwt = true
+[functions.admin-create-vendor]
+verify_jwt = true
